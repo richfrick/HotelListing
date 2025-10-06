@@ -1,0 +1,52 @@
+# Build results
+bin/
+obj/
+out/
+*.exe
+*.dll
+*.app
+*.pdb
+*.cache
+*.log
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.userprefs
+*.rsuser
+.vs/
+.idea/
+*.iml
+
+# Rider / JetBrains specific
+.idea/
+*.sln.iml
+*.DotSettings.user
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Test and coverage
+TestResults/
+*.coverage
+*.coveragexml
+
+# Entity Framework Core Migrations build cache
+Migrations/obj/
+
+# Environment & secrets
+*.env
+.env.*
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.secrets.json
+secrets.json
+
+# Docker
+docker-compose.override.yml
+*.pid
+
+# Others
+node_modules/

@@ -1,0 +1,32 @@
+@HotelListing_HostAddress = http://localhost:5185
+
+###
+GET {{HotelListing_HostAddress}}/api/Hotel
+
+###
+POST {{HotelListing_HostAddress}}/api/Hotel
+Content-Type: application/json
+
+{
+ "Id": 4, "Name": "40 Rock", "Address": "123 Main St", "Rating": 4.5 
+}
+
+###
+@id=4
+GET {{HotelListing_HostAddress}}/api/Hotel/{{id}}
+
+###
+PUT {{HotelListing_HostAddress}}/api/Hotel/{{id}}
+Content-Type: application/json
+
+{
+  "Id": 4, "Name": "40 Rock", "Address": "NYC", "Rating": 4.8
+}
+
+###
+DELETE {{HotelListing_HostAddress}}/api/Hotel/{{id}}
+Content-Type: application/json
+
+{
+  "Id": 4, "Name": "40 Rock", "Address": "NYC", "Rating": 4.8
+}
