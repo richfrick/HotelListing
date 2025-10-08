@@ -1,11 +1,9 @@
 namespace HotelListing.Api.DTOs.Hotel;
 
-public record GetHotelsDto
-    (
-    string Id,
+public record GetHotelsDto(
+    int Id,
     string Name,
     string Address,
     double Rating,
-    int Country
-    );
-    
+    int CountryId
+);

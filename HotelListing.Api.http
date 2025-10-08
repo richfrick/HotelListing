@@ -8,8 +8,8 @@ POST {{HotelListing_HostAddress}}/api/Countries
 Content-Type: application/json
 
 {
- "Name": "Portugal",
- "ShortName": "Por"
+ "Name": "Spain",
+ "ShortName": "Esp"
 }
 
 ###
@@ -21,9 +21,9 @@ PUT {{HotelListing_HostAddress}}/api/Countries/{{id}}
 Content-Type: application/json
 
 {
- "countryId": 2,
- "name": "Portugal",
- "shortName": "Por"
+ "countryId": 5,
+ "name": "New Zealand",
+ "shortName": "Nzl"
 }
 
 ###
@@ -37,14 +37,14 @@ POST {{HotelListing_HostAddress}}/api/Hotel
 Content-Type: application/json
 
 {
- "name": "Grangemouth",
- "address": "Little Kerse",
- "rating": 3.1,
+ "name": "Edinburgh",
+ "address": "Princess St",
+ "rating": 4,
  "countryId": 2
 }
 
 ###
-@id1=2
+@id1=3
 GET {{HotelListing_HostAddress}}/api/Hotel/{{id1}}
 
 ###
@@ -52,10 +52,10 @@ PUT {{HotelListing_HostAddress}}/api/Hotel/{{id1}}
 Content-Type: application/json
 
 {
- "id": 1,
- "name": "Cardrona",
- "address": "Plumerknowe Gardens",
- "rating": 2.1,
+ "id": 3,
+ "name": "Edinburgh",
+ "address": "123 Princess Street",
+ "rating": 3.8,
  "countryId": 2
 }
 
