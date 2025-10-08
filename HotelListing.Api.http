@@ -1,6 +1,35 @@
 @HotelListing_HostAddress = http://localhost:5185
 
 ###
+GET {{HotelListing_HostAddress}}/api/Countries
+
+###
+POST {{HotelListing_HostAddress}}/api/Countries
+Content-Type: application/json
+
+{
+ "Name": "Portugal",
+ "ShortName": "Por"
+}
+
+###
+@id=2
+GET {{HotelListing_HostAddress}}/api/Countries/{{id}}
+
+###
+PUT {{HotelListing_HostAddress}}/api/Countries/{{id}}
+Content-Type: application/json
+
+{
+ "countryId": 2,
+ "name": "Portugal",
+ "shortName": "Por"
+}
+
+###
+DELETE {{HotelListing_HostAddress}}/api/Countries/{{id}}
+
+###
 GET {{HotelListing_HostAddress}}/api/Hotel
 
 ###
@@ -8,25 +37,27 @@ POST {{HotelListing_HostAddress}}/api/Hotel
 Content-Type: application/json
 
 {
- "Id": 4, "Name": "40 Rock", "Address": "123 Main St", "Rating": 4.5 
+ "name": "Grangemouth",
+ "address": "Little Kerse",
+ "rating": 3.1,
+ "countryId": 2
 }
 
 ###
-@id=4
-GET {{HotelListing_HostAddress}}/api/Hotel/{{id}}
+@id1=2
+GET {{HotelListing_HostAddress}}/api/Hotel/{{id1}}
 
 ###
-PUT {{HotelListing_HostAddress}}/api/Hotel/{{id}}
+PUT {{HotelListing_HostAddress}}/api/Hotel/{{id1}}
 Content-Type: application/json
 
 {
-  "Id": 4, "Name": "40 Rock", "Address": "NYC", "Rating": 4.8
+ "id": 1,
+ "name": "Cardrona",
+ "address": "Plumerknowe Gardens",
+ "rating": 2.1,
+ "countryId": 2
 }
 
 ###
-DELETE {{HotelListing_HostAddress}}/api/Hotel/{{id}}
-Content-Type: application/json
-
-{
-  "Id": 4, "Name": "40 Rock", "Address": "NYC", "Rating": 4.8
-}
+DELETE {{HotelListing_HostAddress}}/api/Hotel/{{id1}}
