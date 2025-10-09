@@ -20,7 +20,13 @@ public class HotelsService(HotelListingDbContext context) : IHotelsService
         //WHERE Hotels.Id = @ID
         var hotel = await context.Hotels
             .Where(h => h.Id == id)
-            .Select(h => new GetHotelDto(h.Id, h.Name, h.Address, h.Rating, h.Country!.Name))
+            //.Include(q => q.CountryId)
+            .Select(h => new GetHotelDto(
+                h.Id, 
+                h.Name, 
+                h.Address, 
+                h.Rating, 
+                h.Country!.Name))
             .FirstOrDefaultAsync();
 
         return hotel ?? null;
@@ -55,14 +61,12 @@ public class HotelsService(HotelListingDbContext context) : IHotelsService
             hotel.Name,
             hotel.Address,
             hotel.Rating,
-            hotel.Country?.Name);
+            string.Empty);
     }
 
     public async Task DeleteHotelAsync(int id)
     {
-        var hotel = await context.Hotels.FindAsync(id) ?? throw new KeyNotFoundException("Hotel not found");
-        context.Hotels.Remove(hotel);
-        await context.SaveChangesAsync();
+        var hotel = await context.Hotels.Where(q => q.Id == id).ExecuteDeleteAsync();
     }
 
     public bool HotelExists(int id)

@@ -70,9 +70,7 @@ public class CountriesService(HotelListingDbContext context) : ICountriesService
 
     public async Task DeleteCountryAsync(int id)
     {
-        var country = await context.Countries.FindAsync(id) ?? throw new KeyNotFoundException("Country Not Found");
-        context.Countries.Remove(country);
-        await context.SaveChangesAsync();
+        var country = await context.Countries.Where(q => q.CountryId == id).ExecuteDeleteAsync();
     }
 
     public async Task<bool> CountryExistsAsync(int id)
