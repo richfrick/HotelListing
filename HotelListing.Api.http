@@ -37,14 +37,14 @@ POST {{HotelListing_HostAddress}}/api/Hotel
 Content-Type: application/json
 
 {
- "name": "Lukerbaad",
- "address": "Luke Avenue",
- "rating": 2.5,
+ "name": "Lauterbunnen",
+ "address": "Fondu Place",
+ "rating": 3.7,
  "countryId": 8
 }
 
 ###
-@id1=7
+@id1=8
 GET {{HotelListing_HostAddress}}/api/Hotel/{{id1}}
 
 ###
@@ -52,9 +52,9 @@ PUT {{HotelListing_HostAddress}}/api/Hotel/{{id1}}
 Content-Type: application/json
 
 {
- "id": 5,
- "name": "Interlakken",
- "address": "Main St",
+ "id": 8,
+ "name": "Lauterbunen",
+ "address": "Campsite",
  "rating": 3.8,
  "countryId": 8
 }

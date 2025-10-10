@@ -13,27 +13,16 @@ public class HotelController(IHotelsService hotelsService) : BaseApiController
     [HttpGet]
     public async Task<ActionResult<IEnumerable<GetHotelsDto>>> GetHotels()
     {
-        var hotels = await hotelsService.GetHotelsAsync();
-        return Ok(hotels);
+        var result = await hotelsService.GetHotelsAsync();
+        return ToActionResult(result);
     }
 
     // GET: api/Hotel/5
     [HttpGet("{id}")]
     public async Task<ActionResult<GetHotelDto>> GetHotel(int id)
     {
-        var hotel = await hotelsService.GetHotelAsync(id);
-        if (hotel == null) return NotFound();
-        return hotel;
-    }
-
-    // PUT: api/Hotel/5
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-    [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateHotel(int id, UpdateHotelDto hotelDto)
-    {
-        if (id != hotelDto.Id) return BadRequest();
-        await hotelsService.UpdateHotelAsync(id, hotelDto);
-        return NoContent();
+        var result = await hotelsService.GetHotelAsync(id);
+        return ToActionResult(result);
     }
 
     // POST: api/Hotel
@@ -41,15 +30,26 @@ public class HotelController(IHotelsService hotelsService) : BaseApiController
     [HttpPost]
     public async Task<ActionResult<Hotel>> PostHotel(CreateHotelDto createDto)
     {
-        var resultDto = await hotelsService.PostHotelAsync(createDto);
-        return CreatedAtAction("GetHotel", new { id = resultDto.Id }, resultDto);
+        var result = await hotelsService.PostHotelAsync(createDto);
+        if (!result.IsSuccess) return MapErrorsToResponse(result.Errors);
+
+        return CreatedAtAction("GetHotel", new { id = result.Value!.Id }, result);
+    }
+
+    // PUT: api/Hotel/5
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateHotel(int id, UpdateHotelDto hotelDto)
+    {
+        var result = await hotelsService.UpdateHotelAsync(id, hotelDto);
+        return ToActionResult(result);
     }
 
     // DELETE: api/Hotel/5
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteHotel(int id)
     {
-        await hotelsService.DeleteHotelAsync(id);
-        return NoContent();
+        var result = await hotelsService.DeleteHotelAsync(id);
+        return ToActionResult(result);
     }
 }
