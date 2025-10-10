@@ -8,12 +8,12 @@ POST {{HotelListing_HostAddress}}/api/Countries
 Content-Type: application/json
 
 {
- "Name": "Switzerland",
- "ShortName": "Sui"
+ "Name": "Malta",
+ "ShortName": "Mal"
 }
 
 ###
-@id=8
+@id=9
 GET {{HotelListing_HostAddress}}/api/Countries/{{id}}
 
 ###
@@ -21,9 +21,9 @@ PUT {{HotelListing_HostAddress}}/api/Countries/{{id}}
 Content-Type: application/json
 
 {
- "countryId": 7,
- "name": "Switzerland",
- "shortName": "Sui"
+ "countryId": 9,
+ "name": "Maltaaaaa",
+ "shortName": "Ma"
 }
 
 ###

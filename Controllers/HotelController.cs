@@ -7,7 +7,7 @@ namespace HotelListing.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class HotelController(IHotelsService hotelsService) : ControllerBase
+public class HotelController(IHotelsService hotelsService) : BaseApiController
 {
     // GET: api/Hotel
     [HttpGet]

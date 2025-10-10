@@ -1,3 +1,4 @@
+using HotelListing.Api.Constants;
 using HotelListing.Api.Contracts;
 using HotelListing.Api.Data;
 using HotelListing.Api.DTOs.Country;
@@ -50,7 +51,7 @@ public class CountriesService(HotelListingDbContext context) : ICountriesService
             var exists = await CountryExistsAsync(countryDto.Name);
             if (exists)
                 return Result<GetCountryDto>
-                    .Failure(new Error("Conflict", $"Country with name '{countryDto.Name}' already exists."));
+                    .Failure(new Error(ErrorCodes.Conflict, $"Country with name '{countryDto.Name}' already exists."));
 
             var country = new Country
             {
@@ -72,7 +73,7 @@ public class CountriesService(HotelListingDbContext context) : ICountriesService
         }
         catch (Exception)
         {
-            return Result<GetCountryDto>.Failure();
+            return Result<GetCountryDto>.Failure(new Error(ErrorCodes.Failure, "Unexpected error occurred while creating country"));
         }
     }
 
@@ -81,15 +82,15 @@ public class CountriesService(HotelListingDbContext context) : ICountriesService
         try
         {
             if (id != countryDto.CountryId)
-                return Result.Failure(new Error("Validation", "Id route value does not match payload Id."));
+                return Result.Failure(new Error(ErrorCodes.Validation, "Id route value does not match payload Id."));
 
             var country = await context.Countries.FindAsync(id);
-            if (country is null) return Result.Failure(new Error("NotFound", $"CountryId '{id}' was not found"));
+            if (country is null) return Result.Failure(new Error(ErrorCodes.NotFound, $"CountryId '{id}' was not found"));
             ;
 
             var duplicateName = await context.Countries.AnyAsync(c => c.CountryId != id && c.Name == countryDto.Name);
             if (duplicateName)
-                return Result.Failure(new Error("Conflict", $"Country with name '{countryDto.Name}' already exists."));
+                return Result.Failure(new Error(ErrorCodes.Conflict, $"Country with name '{countryDto.Name}' already exists."));
 
             country.Name = countryDto.Name;
             country.ShortName = countryDto.ShortName;
@@ -100,7 +101,7 @@ public class CountriesService(HotelListingDbContext context) : ICountriesService
         }
         catch (Exception)
         {
-            return Result.Failure();
+            return Result.Failure(new Error(ErrorCodes.Failure, "Unexpected error occurred while updating country"));
         }
     }
 
@@ -109,14 +110,14 @@ public class CountriesService(HotelListingDbContext context) : ICountriesService
         try
         {
             var country = await context.Countries.FindAsync(id);
-            if (country is null) return Result.Failure(new Error("NotFound", $"Country '{id}' was not found."));
+            if (country is null) return Result.Failure(new Error(ErrorCodes.NotFound, $"Country '{id}' was not found."));
 
             await context.Countries.Where(q => q.CountryId == id).ExecuteDeleteAsync();
             return Result.Success();
         }
         catch (Exception)
         {
-            return Result.Failure();
+            return Result.Failure(new Error(ErrorCodes.Failure, "Unexpected error occurred while deleting country"));
         }
     }
 
