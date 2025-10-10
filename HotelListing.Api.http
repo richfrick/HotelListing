@@ -8,12 +8,12 @@ POST {{HotelListing_HostAddress}}/api/Countries
 Content-Type: application/json
 
 {
- "Name": "Croatia",
- "ShortName": "Hrv"
+ "Name": "Malta",
+ "ShortName": "Mal"
 }
 
 ###
-@id=2
+@id=9
 GET {{HotelListing_HostAddress}}/api/Countries/{{id}}
 
 ###
@@ -21,9 +21,9 @@ PUT {{HotelListing_HostAddress}}/api/Countries/{{id}}
 Content-Type: application/json
 
 {
- "countryId": 6,
- "name": "Croatia Repiblic",
- "shortName": "CPB"
+ "countryId": 9,
+ "name": "Maltaaaaa",
+ "shortName": "Ma"
 }
 
 ###
@@ -37,14 +37,14 @@ POST {{HotelListing_HostAddress}}/api/Hotel
 Content-Type: application/json
 
 {
- "name": "Madrid",
- "address": "Royal St",
- "rating": 3,
- "countryId": 4
+ "name": "Lauterbunnen",
+ "address": "Fondu Place",
+ "rating": 3.7,
+ "countryId": 8
 }
 
 ###
-@id1=2
+@id1=8
 GET {{HotelListing_HostAddress}}/api/Hotel/{{id1}}
 
 ###
@@ -52,11 +52,11 @@ PUT {{HotelListing_HostAddress}}/api/Hotel/{{id1}}
 Content-Type: application/json
 
 {
- "id": 4,
- "name": "Madrid (Central)",
- "address": "Bairnabu",
+ "id": 8,
+ "name": "Lauterbunen",
+ "address": "Campsite",
  "rating": 3.8,
- "countryId": 4
+ "countryId": 8
 }
 
 ###

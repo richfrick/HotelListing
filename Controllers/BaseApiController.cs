@@ -1,0 +1,33 @@
+using HotelListing.Api.Constants;
+using HotelListing.Api.Results;
+using Microsoft.AspNetCore.Mvc;
+
+namespace HotelListing.Api.Controllers;
+
+public abstract class BaseApiController : ControllerBase
+{
+    protected ActionResult<T> ToActionResult<T>(Result<T> result)
+    {
+        return result.IsSuccess ? Ok(result.Value) : MapErrorsToResponse(result.Errors);
+    }
+
+    protected ActionResult ToActionResult(Result result)
+    {
+        return result.IsSuccess ? NoContent() : MapErrorsToResponse(result.Errors);
+    }
+
+    protected ActionResult MapErrorsToResponse(Error[] errors)
+    {
+        if (errors.Length == 0) return Problem();
+
+        var e = errors[0];
+        return e.Code switch
+        {
+            ErrorCodes.NotFound => NotFound(e.Description),
+            ErrorCodes.BadRequest => BadRequest(e.Description),
+            ErrorCodes.Validation => BadRequest(e.Description),
+            ErrorCodes.Conflict => Conflict(e.Description),
+            _ => Problem(string.Join("; ", errors.Select(x => x.Description)), title: e.Code)
+        };
+    }
+}
