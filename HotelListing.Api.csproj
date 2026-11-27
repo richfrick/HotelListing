@@ -21,4 +21,21 @@
         <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Content Include=".claude\agents\api-contract-openapi-reviewer.agent.md" />
+      <Content Include=".claude\agents\api-platform-modernizer.agent.md" />
+      <Content Include=".claude\agents\api-security-reviewer.agent.md" />
+      <Content Include=".claude\agents\efcore-data-model-reviewer.agent.md" />
+      <Content Include=".claude\rules\api-security.md" />
+      <Content Include=".claude\rules\dotnet10-api.md" />
+      <Content Include=".claude\rules\efcore-domain.instructions.md" />
+      <Content Include=".claude\rules\rest-api-contracts.instructions.md" />
+      <Content Include=".claude\skills\api-auth-hardening\SKILL.md" />
+      <Content Include=".claude\skills\efcore-query-migration-review\SKILL.md" />
+      <Content Include=".claude\skills\observability-health-rate-cache-review\SKILL.md" />
+      <Content Include=".claude\skills\rest-api-openapi-review\SKILL.md" />
+      <Content Include=".github\workflows\HotelListingApi.yaml" />
+      <Content Include=".github\workflows\HotelListingApi20251103155701.yml" />
+    </ItemGroup>
+
 </Project>
